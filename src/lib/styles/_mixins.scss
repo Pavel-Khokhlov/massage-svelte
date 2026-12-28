@@ -1,0 +1,27 @@
+@mixin filter-blur($radius) {
+  -webkit-backdrop-filter: blur($radius);
+  backdrop-filter: blur($radius);
+}
+
+@mixin section() {
+  width: min(1200px, 100%);
+  margin: min(50px, 10vw) auto;
+}
+
+@mixin eyebrow() {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4a6b57;
+  font-weight: 500;
+  margin-bottom: 1.6rem;
+}
+
+@mixin display-center() {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

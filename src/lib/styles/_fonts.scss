@@ -1,0 +1,152 @@
+// src/styles/_fonts.scss
+@use "_variables" as *;
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RobotoCondensed";
+  src: url("/fonts/RobotoCondensed.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RobotoFlex";
+  src: url("/fonts/RobotoFlex.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GraphikLC";
+  src: url("/fonts/GraphikLC.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+}
+
+// ─────────────────────────────────────────────
+// 1. Семейства шрифтов
+// ─────────────────────────────────────────────
+$font-primary:
+  "RobotoFlex",
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  sans-serif;
+$font-heading: "GraphikLC", system-ui, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+// ─────────────────────────────────────────────
+// 2. Базовые размеры (rem, от 16px)
+// ─────────────────────────────────────────────
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-lg: 1.125rem; // 18px
+$font-size-xl: 1.25rem; // 20px
+$font-size-2xl: 1.5rem; // 24px
+$font-size-3xl: 1.875rem; // 30px
+$font-size-4xl: 2.25rem; // 36px
+$font-size-5xl: 3rem; // 48px
+
+// ─────────────────────────────────────────────
+// 3. Насыщенность
+// ─────────────────────────────────────────────
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// ─────────────────────────────────────────────
+// 4. Межстрочный интервал
+// ─────────────────────────────────────────────
+$line-height-tight: 1.2;
+$line-height-snug: 1.35;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.65;
+
+// ─────────────────────────────────────────────
+// 5. Межбуквенное расстояние
+// ─────────────────────────────────────────────
+$letter-spacing-tight: -0.02em;
+$letter-spacing-normal: 0;
+$letter-spacing-wide: 0.02em;
+
+// ─────────────────────────────────────────────
+// 6. Готовые типографические шкалы (миксины)
+// ─────────────────────────────────────────────
+@mixin text-xs {
+  font-size: $font-size-xs;
+  line-height: $line-height-tight;
+}
+@mixin text-sm {
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+@mixin text-base {
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+}
+@mixin text-lg {
+  font-size: $font-size-xl;
+  line-height: $line-height-relaxed;
+}
+
+@mixin heading-1 {
+  font-family: $font-heading;
+  font-size: $font-size-5xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+@mixin heading-2 {
+  font-family: $font-heading;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+@mixin heading-3 {
+  font-family: $font-heading;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-snug;
+}
+@mixin heading-4 {
+  font-family: $font-heading;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-snug;
+  letter-spacing: 0.3px;
+}
+
+@mixin section-title {
+  font-family: $font-heading;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-regular;
+  letter-spacing: -1px;
+  margin: 0 0 min(20px, 3vw);
+  @media (min-width: $is-pad) {
+    font-size: $font-size-4xl;
+  }
+}
+
+@mixin section-subtitle {
+  font-family: $font-heading;
+  font-size: $font-size-base;
+  letter-spacing: 0px;
+  margin: 0 0 min(20px, 5vw);
+}

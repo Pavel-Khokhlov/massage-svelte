@@ -1,0 +1,37 @@
+// colors.scss
+
+// ── Базовые цвета бренда ──
+$color-brand-light: rgba(230, 227, 222, 1);
+$color-brand-dark: rgba(41, 41, 41, 1);
+
+$color-white: rgba(255, 255, 255, 1);
+$color-black: rgba(0, 0, 0, 1);
+
+$color-cta: rgb(154, 0, 250);
+
+// ── Производные оттенки (прозрачности brand-dark) ──
+$color-text-primary: $color-brand-dark;              // основной текст
+$color-text-secondary: rgba(41, 41, 41, 0.6);        // описания, вторичный текст
+$color-border: rgba(41, 41, 41, 0.08);               // обычная рамка
+$color-border-hover: rgba(41, 41, 41, 0.2);          // рамка при hover
+
+// ── Тени ──
+$box-shadow: rgba(0, 0, 0, 0.08) 2px 4px 12px;
+
+$box-shadow-hover: rgba(0, 0, 0, 0.12) 2px 12px 28px;
+
+$box-shadow-popular:
+  rgba(0, 0, 0, 0.08) 2px 4px 12px,
+  rgba(41, 41, 41, 0.14) 0 20px 40px -18px;
+
+$box-shadow-popular-hover:
+  rgba(0, 0, 0, 0.1) 2px 8px 20px,
+  rgba(41, 41, 41, 0.2) 0 28px 52px -18px;
+
+$box-shadow-badge: rgba(41, 41, 41, 0.25) 0 6px 16px -6px;
+
+:root {
+  --color-cta: #{$color-cta};
+  --color-brand: #{$color-brand-dark};
+  --color-brand-light: #{$color-brand-light};
+}

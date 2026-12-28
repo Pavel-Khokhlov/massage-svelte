@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Монтируем исходники для hot-reload
+      - .:/app
+      # Анонимные volume'ы, чтобы не затереть node_modules и кэш
+      - /app/node_modules
+      - /app/.svelte-kit
+    environment:
+      - NODE_ENV=development
+      - HOST=0.0.0.0
+      - PORT=5173
+    command: npm run dev -- --host 0.0.0.0 --port 5173

@@ -1,0 +1,26 @@
+# ---------- Этап разработки ----------
+FROM node:22-alpine AS dev
+WORKDIR /app
+
+# Устанавливаем зависимости (включая devDependencies)
+COPY package*.json ./
+RUN npm ci
+
+# Копируем исходники (примонтируются через volume при запуске)
+COPY . .
+
+# Непривилегированный пользователь (опционально; для dev часто оставляют root,
+# но безопаснее — так; учтите права на volume)
+# RUN addgroup -S svelte && adduser -S svelte -G svelte && chown -R svelte:svelte /app
+# USER svelte
+
+# HOST=0.0.0.0 обязателен, чтобы dev-сервер был доступен извне контейнера
+ENV HOST=0.0.0.0
+ENV PORT=5173
+ENV NODE_ENV=development
+
+# Порт Vite dev-сервера (если используете SvelteKit — по умолчанию 5173)
+EXPOSE 5173
+
+# Запуск dev-сервера с hot-reload
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
