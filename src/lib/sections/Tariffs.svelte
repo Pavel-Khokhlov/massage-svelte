@@ -1,7 +1,7 @@
 <script lang="ts">
   import Section from "#lib/components/Section.svelte";
   import TariffCard from "#lib/components/TariffCard.svelte";
-  import { getDict, type Lang } from "#lib/i18n/common.ts";
+  import { getDict, type Lang } from "#lib/i18n/common";
   import { tariffs } from "#lib/i18n/tariffs.ts";
 
   interface Props {

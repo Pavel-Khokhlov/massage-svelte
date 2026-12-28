@@ -2,7 +2,7 @@
   import maxSvg from "#lib/assets/icons/max.svg?raw";
   import phoneSvg from "#lib/assets/icons/phone.svg?raw";
   import mailSvg from "#lib/assets/icons/mail.svg?raw";
-  import { getDict, type Lang } from "#lib/i18n/common.ts";
+  import { getDict, type Lang } from "#lib/i18n/common";
 
   interface Props {
     lang?: Lang;

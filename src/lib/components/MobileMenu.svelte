@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Lang } from "#lib/i18n/common.ts";
+  import type { Lang } from "#lib/i18n/common";
   import Logo from "./Logo.svelte";
   import NavMobile from "./NavMobile.svelte";
   import CloseIcon from "#lib/assets/icons/close.svg?raw";

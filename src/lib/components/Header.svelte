@@ -1,7 +1,7 @@
 <script lang="ts">
   import Logo from "./Logo.svelte";
   import NavDesktop from "./NavDesktop.svelte";
-  import { type Lang } from "#lib/i18n/common.ts";
+  import { type Lang } from "#lib/i18n/common";
   import Contacts from "./Contacts.svelte";
 
   interface Props {

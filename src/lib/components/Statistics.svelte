@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getDict } from "#lib/i18n/common.ts";
+  import { getDict } from "#lib/i18n/common";
 
   interface Props {
     /** Текущий язык */

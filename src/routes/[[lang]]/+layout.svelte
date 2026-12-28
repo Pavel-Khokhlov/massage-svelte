@@ -1,7 +1,7 @@
 <script lang="ts">
   import "../../app.css";
   import { onMount } from "svelte";
-  import { type Lang } from "#lib/i18n/common.ts";
+  import { type Lang } from "#lib/i18n/common";
 
   import favicon from "#lib/assets/favicon.ico";
   import Header from "#lib/components/Header.svelte";
@@ -137,7 +137,6 @@
 <!-- svelte-ignore element_invalid_self_closing_tag -->
 <svelte:head>
   <link rel="icon" href={favicon} type="image/svg+xml" />
-  <html lang={data.lang} />
 </svelte:head>
 
 <Header lang={data.lang as Lang} />

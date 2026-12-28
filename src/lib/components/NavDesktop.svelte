@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getDict, type Lang } from "#lib/i18n/common.ts";
+  import { getDict, type Lang } from "#lib/i18n/common";
 
   interface Props {
     /** Массив ссылок */
@@ -14,7 +14,6 @@
 
   let current = $derived(getDict(lang));
   let activeLinks = $derived(current.links);
-
 </script>
 
 <nav class="nav-desktop" style:--accent={accentColor}>

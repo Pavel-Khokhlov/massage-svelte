@@ -1,7 +1,7 @@
 <!-- Jobs.svelte -->
 <script lang="ts">
   import Section from "#lib/components/Section.svelte";
-  import { getDict, type Lang } from "#lib/i18n/common.ts";
+  import { getDict, type Lang } from "#lib/i18n/common";
 
   interface Props {
     lang: Lang;
@@ -62,7 +62,7 @@
 >
   <ul class="job__list">
     {#each jobs as job, i (job.id)}
-      <li class="job__item" class:zig__item--right={i % 2 === 1}>
+      <li class={["job__item", i % 2 === 1 && "zig__item--right"]}>
         <div class="job__body">
           <p class="job__time">{job.time}</p>
           <h3 class="job__place">{job.place}</h3>
