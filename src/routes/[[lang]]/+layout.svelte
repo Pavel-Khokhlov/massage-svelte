@@ -115,16 +115,18 @@
     if (!isWinter) return;
 
     try {
-      await import(/* @vite-ignore */ "https://unpkg.com/@le-pepe/snow-effect");
+      await import(/* @vite-ignore */ "https://unpkg.com/@wojcieh/snow-drift");
 
       // ждём, пока контейнер появится в DOM (на случай, если isWinter стал true после рендера)
       await tick();
       if (!snowContainer) return;
 
-      const snow = document.createElement("snow-effect");
-      snow.setAttribute("color", "rgba(255, 255, 255, 0.4)");
-      snow.setAttribute("flakes", "100");
-      snow.setAttribute("speed", "1");
+      const snow = document.createElement("snow-drift");
+      snow.setAttribute("flake-style", "crystals"); // форма снежинок
+      snow.setAttribute("mode", "light"); // обычная интенсивность
+      snow.setAttribute("floor", "true"); // снежный покров внизу
+      snow.setAttribute("bury", "on"); // не засыпать страницу
+      snow.setAttribute("max-floor-height", "80px"); // ограничить высоту снежного покрова
       snowContainer.appendChild(snow);
     } catch (e) {
       console.error("Snow effect failed to load:", e);

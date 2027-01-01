@@ -59,7 +59,11 @@ You can preview the production build with `npm run preview`.
 ### DOMAINS
 svelte.mass-expert.ru
 api.mass-expert.ru
-93.152.217.211 - devops-freedive
+93.152.217.211
 ### ACCESS
-export KUBECONFIG=~/.kube/freedive-config
+export KUBECONFIG=~/.kube/massage-svelte
+kubectl cluster-info - check required cluster
+SECRET as KUBE_CONFIG
+base64 -w 0 -i ~/.kube/massage-svelte
+
 ssh -i ~/.ssh/devops-freedive k3s-user@93.152.217.211

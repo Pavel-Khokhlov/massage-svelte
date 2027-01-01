@@ -98,7 +98,7 @@ export const translations: Record<Lang, Dictionary> = {
     footer: {
       rights: "Все права защищены.",
     },
-    text: { heroBadge: "Принимаю новых клиентов" },
+    text: { heroBadge: "Ваш семейный массажист" },
   },
   en: {
     head: {
@@ -143,7 +143,7 @@ export const translations: Record<Lang, Dictionary> = {
     footer: {
       rights: "All rights reserved.",
     },
-    text: { heroBadge: "Accept new clients" },
+    text: { heroBadge: "Your family massage therapist" },
   },
 };
 

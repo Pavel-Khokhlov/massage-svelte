@@ -1,7 +1,7 @@
 <script lang="ts">
   import Section from "#lib/components/Section.svelte";
   import { getDict, type Lang } from "#lib/i18n/common";
-  import feedbacks from "#lib/data/dataFeedbacks.js";
+  import feedbacks from "#lib/data/dataFeedbacks";
   import FeedbackCard from "#lib/components/FeedbackCard.svelte";
   import { onMount } from "svelte";
 
@@ -132,7 +132,7 @@
   <div bind:this={div} class="feedbacks" onscroll={onScroll}>
     <div style="gap: {GAP}px" class="feedbacks__container">
       <div style="width: {WIDTH_NULL}px" class="feedbacks__item null"></div>
-      {#each feedbacks as fb (fb.id + fb.name)}
+      {#each feedbacks as fb (fb.id)}
         <FeedbackCard item={fb} width={cardWidth} onClick={onCardClick} />
       {/each}
       <div style="width: {WIDTH_NULL}px" class="feedbacks__item null"></div>

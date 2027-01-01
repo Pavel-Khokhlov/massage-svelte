@@ -1,0 +1,82 @@
+name: Notify
+
+on:
+  workflow_call:
+    inputs:
+      build_result:
+        required: true
+        type: string
+      deploy_result:
+        required: false
+        type: string
+        default: 'skipped'
+    secrets:
+      TELEGRAM_BOT_TOKEN:
+        required: true
+      TELEGRAM_CHAT_ID:
+        required: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify Telegram
+        env:
+          BUILD_RESULT: ${{ inputs.build_result }}
+          DEPLOY_RESULT: ${{ inputs.deploy_result }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          SHA: ${{ github.sha }}
+          COMMIT_MSG: ${{ github.event.head_commit.message || github.event.     pull_request.title }}
+        run: |
+          BUILD="$BUILD_RESULT"
+          DEPLOY="$DEPLOY_RESULT"
+          RUN_URL="$SERVER_URL/$REPOSITORY/actions/runs/$RUN_ID"
+          REPO="$REPOSITORY"
+          REF="$REF_NAME"
+          ACTOR="$ACTOR"
+          SHA="sha-$SHA"
+          COMMIT="$COMMIT_MSG"
+
+          STAGE_URL="${{ vars.STAGE_URL }}"
+          [ -z "$STAGE_URL" ] && STAGE_URL="https://dahab-frontend.vercel.app"
+
+          PROD_URL="${{ vars.PRODUCTION_URL }}"
+          [ -z "$PROD_URL" ] && PROD_URL="https://dahab.family-freediving.com"
+
+          if [ "$BUILD" != "success" ]; then
+            TEXT="❌ BUILD failure%0A"
+            TEXT+="${REPO} @ ${REF}%0A"
+            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="${RUN_URL}"
+          elif [ "$DEPLOY" = "skipped" ] || [ -z "$DEPLOY" ]; then
+            TEXT="✅ Build passed%0A"
+            TEXT+="${REPO} @ ${REF}%0A"
+            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="Version: ${SHA}%0A"
+            TEXT+="Commit: ${COMMIT}%0A%0A"
+            TEXT+="🌐 Stage (Vercel): ${STAGE_URL}"
+          elif [ "$DEPLOY" != "success" ]; then
+            TEXT="❌ Deployment failure%0A"
+            TEXT+="${REPO} @ ${REF}%0A"
+            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="${RUN_URL}"
+          else
+            TEXT="✅ Successful Deployment%0A"
+            TEXT+="${REPO} @ ${REF}%0A"
+            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="Version: ${SHA}%0A"
+            TEXT+="Commit: ${COMMIT}%0A%0A"
+            TEXT+="🌏 Production: ${PROD_URL}"
+          fi
+
+          RESPONSE=$(curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+              -d "chat_id=${{ secrets.TELEGRAM_CHAT_ID }}" \
+              -d "text=$TEXT" \
+              -d "disable_web_page_preview=true")
+
+          echo "$RESPONSE"
+          echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram API rejected"; exit 1; }

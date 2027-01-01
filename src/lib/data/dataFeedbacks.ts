@@ -1,4 +1,13 @@
-const feedbacks = [
+interface Feedback {
+  id: Number;
+  avatar: String;
+  name: String;
+  feedback: String;
+  contact: String;
+  data: String;
+}
+
+const feedbacks: Feedback[] = [
   {
     id: 140426,
     avatar: "elena140426",
