@@ -28,7 +28,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
           REF_NAME: ${{ github.ref_name }}
-          ACTOR: ${{ github.actor }}
+          DEV_OPS: ${{ github.actor }}
           SHA: ${{ github.sha }}
           COMMIT_MSG: ${{ github.event.head_commit.message || github.event.     pull_request.title }}
         run: |
@@ -37,7 +37,7 @@ jobs:
           RUN_URL="$SERVER_URL/$REPOSITORY/actions/runs/$RUN_ID"
           REPO="$REPOSITORY"
           REF="$REF_NAME"
-          ACTOR="$ACTOR"
+          DEVOPS="$DEV_OPS"
           SHA="sha-$SHA"
           COMMIT="$COMMIT_MSG"
 
@@ -49,24 +49,24 @@ jobs:
           if [ "$BUILD" != "success" ]; then
             TEXT="❌ BUILD failure%0A"
             TEXT+="${REPO} @ ${REF}%0A"
-            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="DevOps: ${DEVOPS}%0A"
             TEXT+="${RUN_URL}"
           elif [ "$DEPLOY" = "skipped" ] || [ -z "$DEPLOY" ]; then
             TEXT="✅ Build passed%0A"
             TEXT+="${REPO} @ ${REF}%0A"
-            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="DevOps: ${DEVOPS}%0A"
             TEXT+="Version: ${SHA}%0A"
             TEXT+="Commit: ${COMMIT}%0A%0A"
             TEXT+="🌐 Stage (Svelte): ${STAGE_URL}"
           elif [ "$DEPLOY" != "success" ]; then
             TEXT="❌ Deployment failure%0A"
             TEXT+="${REPO} @ ${REF}%0A"
-            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="DevOps: ${ACTOR}%0A"
             TEXT+="${RUN_URL}"
           else
             TEXT="✅ Successful Deployment%0A"
             TEXT+="${REPO} @ ${REF}%0A"
-            TEXT+="Actor: ${ACTOR}%0A"
+            TEXT+="DevOps: ${DEVOPS}%0A"
             TEXT+="Version: ${SHA}%0A"
             TEXT+="Commit: ${COMMIT}%0A%0A"
             TEXT+="🌏 Production: ${PROD_URL}"

@@ -16,11 +16,15 @@
   const getCurrent = () => getDict(lang);
 
   let contacts = [
-    { platform: "phone", label: "+7 (993) 251-50-89", url: "+79932515089" },
+    {
+      platform: "phone",
+      label: "+7 (993) 251-50-89",
+      url: "tel:+79932515089",
+    },
     {
       platform: "max",
       label: "+7 (993) 251-50-89",
-      url: "https://max.ru/join/svqgtP2VL8EiH7KHfGXrHfs6G-KSGOWyy1WjH--X29k",
+      url: "https://max.ru/u/f9LHodD0cOKWPm7QnB36jaV2UUIDYYjY4YfVa9MMM2yYCSR3R_PyWxLHaoo",
     },
     /* {
       platform: "whatsapp",
