@@ -8,6 +8,15 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-body-size: "10m"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+    nginx.ingress.kubernetes.io/server-snippet: |
+      location ~* ^/fonts/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        proxy_pass http://{{ .Chart.Name }}-service.{{ .Release.Namespace }}.svc.  cluster.local:{{ .Values.service.port }};
+      }
+      location ~* ^/(avatars|backgrounds)/ {
+        add_header Cache-Control "public, max-age=604800" always;
+        proxy_pass http://{{ .Chart.Name }}-service.{{ .Release.Namespace }}.svc.  cluster.local:{{ .Values.service.port }};
+      }
     {{- with .Values.ingress.annotations }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
