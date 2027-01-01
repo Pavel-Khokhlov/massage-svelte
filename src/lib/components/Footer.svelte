@@ -24,7 +24,7 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
-      <Logo type="black" size={150} />
+      <Logo type="black" size={120} />
       <NavFooter links={activeLinks} title={titleNav} />
       <Contacts title={titleContacts} section="footer" />
     </div>

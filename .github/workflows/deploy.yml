@@ -64,7 +64,7 @@ jobs:
             --create-namespace \
             --set image.repository="${{ vars.DOCKER_USER }}/massage-svelte" \
             --set image.tag="$IMAGE_TAG" \
-            --atomic \
+            --rollback-on-failure \
             --timeout 4m
 
   notify:

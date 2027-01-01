@@ -14,7 +14,7 @@
 
 <header class="header">
   <div class="header__container">
-    <Logo size={146} />
+    <Logo size={120} />
 
     <NavDesktop {lang} />
 

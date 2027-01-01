@@ -18,7 +18,7 @@
 
 <div class={["mobile-menu", { open }]}>
   <div class="mobile-menu__top">
-    <Logo type="black" size={150} />
+    <Logo type="black" size={120} />
     <button type="button" class="mobile-menu__close" onclick={onClick}>
       <span class={`mobile-menu__close-icon`}>{@html CloseIcon}</span>
     </button>

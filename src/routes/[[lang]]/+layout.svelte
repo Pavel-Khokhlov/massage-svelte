@@ -125,7 +125,7 @@
       snow.setAttribute("flake-style", "crystals"); // форма снежинок
       snow.setAttribute("mode", "light"); // обычная интенсивность
       snow.setAttribute("floor", "true"); // снежный покров внизу
-      snow.setAttribute("bury", "on"); // не засыпать страницу
+      snow.setAttribute("bury", "off"); // не засыпать страницу
       snow.setAttribute("max-floor-height", "80px"); // ограничить высоту снежного покрова
       snowContainer.appendChild(snow);
     } catch (e) {
