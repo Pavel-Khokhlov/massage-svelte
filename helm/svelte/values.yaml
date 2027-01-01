@@ -30,6 +30,7 @@ ingress:
   host: svelte.mass-expert.ru
   tlsSecret: app-tls
   clusterIssuer: letsencrypt-prod
+  annotations: {}
 
 resources:
   requests:
@@ -65,7 +66,7 @@ env:
   PORT: "3000"
   ORIGIN: "https://svelte.mass-expert.ru"
   PROTOCOL_HEADER: "x-forwarded-proto"
-  HOST_HEADER: "x-forwarded-host"
+  # HOST_HEADER: "x-forwarded-host"
 
 nodeSelector: {}
 tolerations: []

@@ -4,16 +4,24 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
       image_sha: ${{ steps.build-push.outputs.image_sha }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Login to Docker Hub
-        run: docker login -u ${{ vars.DOCKER_USER }} -p ${{ secrets.DOCKER_PASS }}
+        run: echo "${{ secrets.DOCKER_PASS }}" | docker login -u "${{ vars.DOCKER_USER }}" --password-stdin
 
       - name: Build and Push image
         id: build-push
@@ -26,47 +34,46 @@ jobs:
           docker push $IMAGE_LATEST
           echo "image_sha=sha-${{ github.sha }}" >> $GITHUB_OUTPUT
           
-  #deploy:
-  #  needs: [build]
-  #  runs-on: ubuntu-latest
-  #  steps:
-  #    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
- #
-  #    - name: Configure kubectl
-  #      env:
-  #        KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
-  #      run: |
-  #        mkdir -p ~/.kube
-  #        echo "$KUBE_CONFIG" | base64 -d > ~/.kube/config
-#
-  #    - name: Verify cluster access
-  #      run: |
-  #        kubectl cluster-info
-  #    
-  #    - name: Create namespace If required
-  #      run: |
-  #        kubectl create namespace dahab --dry-run=client -o yaml | kubectl #apply -f -
- #
-  #    - name: Install Helm
-  #      uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
- #
-  #    - name: Deploy with Helm
-  #      env:
-  #        IMAGE_TAG: ${{ needs.build.outputs.image_sha }}
-  #      run: |
-  #        helm upgrade --install dahab-frontend ./helm/frontend \
-  #          -n dahab \
-  #          --set frontend.image.tag="$IMAGE_TAG" \
-  #          --wait \
-  #          --timeout 4m
+  deploy:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 
+      - name: Configure kubectl
+        env:
+          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
+        run: |
+          mkdir -p ~/.kube
+          echo "$KUBE_CONFIG" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Verify cluster access
+        run: kubectl cluster-info --request-timeout=30s
+ 
+      - name: Install Helm
+        # v4
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4
+ 
+      - name: Deploy with Helm
+        env:
+          IMAGE_TAG: ${{ needs.build.outputs.image_sha }}
+        run: |
+          helm upgrade --install massage ./helm/svelte \
+            -n massage \
+            --create-namespace \
+            --set image.repository="${{ vars.DOCKER_USER }}/massage-svelte" \
+            --set image.tag="$IMAGE_TAG" \
+            --atomic \
+            --timeout 4m
 
   notify:
-    needs: [build]
+    needs: [build, deploy]
     if: always()
     uses: ./.github/workflows/notify.yml
     with:
       build_result: ${{ needs.build.result }}
-      # deploy_result: ${{ needs.deploy.result }}
+      deploy_result: ${{ needs.deploy.result }}
     secrets:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

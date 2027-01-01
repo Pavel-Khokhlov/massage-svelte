@@ -42,10 +42,9 @@ jobs:
           COMMIT="$COMMIT_MSG"
 
           STAGE_URL="${{ vars.STAGE_URL }}"
-          [ -z "$STAGE_URL" ] && STAGE_URL="https://dahab-frontend.vercel.app"
-
+          [ -z "$STAGE_URL" ] && STAGE_URL="https://svelte.mass-expert.ru"
           PROD_URL="${{ vars.PRODUCTION_URL }}"
-          [ -z "$PROD_URL" ] && PROD_URL="https://dahab.family-freediving.com"
+          [ -z "$PROD_URL" ] && PROD_URL="https://svelte.mass-expert.ru"
 
           if [ "$BUILD" != "success" ]; then
             TEXT="❌ BUILD failure%0A"
@@ -58,7 +57,7 @@ jobs:
             TEXT+="Actor: ${ACTOR}%0A"
             TEXT+="Version: ${SHA}%0A"
             TEXT+="Commit: ${COMMIT}%0A%0A"
-            TEXT+="🌐 Stage (Vercel): ${STAGE_URL}"
+            TEXT+="🌐 Stage (Svelte): ${STAGE_URL}"
           elif [ "$DEPLOY" != "success" ]; then
             TEXT="❌ Deployment failure%0A"
             TEXT+="${REPO} @ ${REF}%0A"
