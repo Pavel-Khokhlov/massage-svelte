@@ -124,9 +124,8 @@
       const snow = document.createElement("snow-drift");
       snow.setAttribute("flake-style", "crystals"); // форма снежинок
       snow.setAttribute("mode", "light"); // обычная интенсивность
-      snow.setAttribute("floor", "true"); // снежный покров внизу
-      snow.setAttribute("bury", "off"); // не засыпать страницу
-      snow.setAttribute("max-floor-height", "80px"); // ограничить высоту снежного покрова
+      snow.setAttribute("floor", "false"); // снежный покров внизу
+      snow.setAttribute("bury", "off"); // не засыпать страницуснежного покрова
       snowContainer.appendChild(snow);
     } catch (e) {
       console.error("Snow effect failed to load:", e);
